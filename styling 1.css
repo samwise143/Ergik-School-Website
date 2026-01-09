@@ -1,0 +1,221 @@
+/* --- 1. EASY EDIT COLOR VARIABLES --- */
+:root {
+    --primary-blue: #0A3D62;   /* Dark Blue */
+    --secondary-blue: #1D5B8D; /* Medium Blue for hover/accents */
+    --background-cream: #FDFCEF; /* Cream background */
+    --text-dark: #333;         /* Dark text */
+    --text-light: #FFF;        /* Light text */
+    --max-width: 1200px;
+}
+
+/* --- 2. GLOBAL RESET & TYPOGRAPHY --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background-cream);
+}
+
+.container {
+    width: 90%;
+    max-width: var(--max-width);
+    margin: auto;
+    overflow: hidden;
+}
+
+h1, h2, h3 {
+    margin-bottom: 0.5em;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+/* --- 3. HEADER & NAVIGATION --- */
+header {
+    background: var(--primary-blue);
+    color: var(--text-light);
+    padding: 1em 0;
+    position: sticky; /* Keeps the header visible when scrolling */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: var(--text-light);
+    font-size: 1.8em;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 0.5em 1em;
+    transition: background-color 0.3s;
+    border-radius: 4px;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: var(--secondary-blue);
+}
+
+.nav-toggle { /* Hide the menu button by default on desktop */
+    display: none;
+}
+
+/* --- 4. SECTIONS & CONTENT --- */
+.hero {
+    background: url('school-building-placeholder.jpg') no-repeat center center/cover;
+    background-color: #88A6B7; /* Fallback color for the blue part */
+    color: var(--text-light);
+    padding: 8em 0;
+    text-align: center;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero h2 {
+    color: var(--text-light);
+    font-size: 3em;
+    margin-bottom: 0.2em;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 1.5em;
+}
+
+.content-section {
+    padding: 4em 0;
+    text-align: center;
+}
+
+.light-bg {
+    background-color: #F8F4E6; /* Slightly darker cream for contrast */
+}
+
+/* Card layout for Academics */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2em;
+    margin-top: 2em;
+    text-align: left;
+}
+
+.card {
+    background: var(--text-light);
+    padding: 1.5em;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid var(--primary-blue);
+}
+
+/* --- 5. BUTTONS --- */
+.btn {
+    display: inline-block;
+    padding: 0.8em 1.5em;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.primary-btn {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+}
+
+.primary-btn:hover {
+    background-color: var(--secondary-blue);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+}
+
+.secondary-btn:hover {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+}
+
+
+/* --- 6. FOOTER --- */
+footer {
+    background: var(--primary-blue);
+    color: var(--text-light);
+    padding: 2em 0;
+    text-align: center;
+}
+
+footer p {
+    margin: 0.5em 0;
+}
+
+/* --- 7. MOBILE/RESPONSIVE STYLES (Simple Media Query) --- */
+@media (max-width: 768px) {
+    header .container {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    /* Show the toggle button */
+    .nav-toggle { 
+        display: block;
+        background: none;
+        color: var(--text-light);
+        border: 1px solid var(--text-light);
+        padding: 0.5em;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+        display: none; /* Hidden by default */
+        margin-top: 1em;
+    }
+
+    nav ul[data-visible="true"] {
+        display: flex; /* Show when JavaScript toggles the attribute */
+    }
+
+    nav ul li {
+        text-align: center;
+        margin: 0.5em 0;
+    }
+
+    .hero {
+        padding: 6em 0;
+    }
+
+    .hero h2 {
+        font-size: 2em;
+    }
+}
